@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taccuino — Le Maschere di Nyarlathotep</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Special+Elite&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#1e1408;min-height:100vh;display:flex;justify-content:center;padding:20px 8px;font-family:'Crimson Text',Georgia,serif}
+.nb{background:#f5ead0;width:100%;max-width:740px;border-radius:3px;box-shadow:-6px 6px 30px rgba(0,0,0,.7);position:relative;overflow:hidden}
+.spine{position:absolute;left:0;top:0;bottom:0;width:32px;background:linear-gradient(to right,#1a0a04,#4a1a08,#1a0a04);z-index:10;display:flex;flex-direction:column;align-items:center;padding-top:16px;gap:14px}
+.sp{width:14px;height:14px;border:2px solid #c8a96e;border-radius:50%;background:#1a0a04;flex-shrink:0}
+.ml{position:absolute;left:66px;top:0;bottom:0;width:1.5px;background:rgba(180,60,60,.25);z-index:1}
+.body{margin-left:32px;padding:18px 22px 36px 36px;position:relative;z-index:2}
+.hdr{text-align:center;margin-bottom:14px;padding-bottom:12px;border-bottom:2px solid #8b5a2b}
+.hdr h1{font-family:'Special Elite',cursive;font-size:1.1rem;color:#3d1f0a;letter-spacing:1px;margin-bottom:3px}
+.hdr .sub{font-size:.8rem;color:#7a5a3a;font-style:italic}
+.hdr .qt{font-size:.72rem;color:#9a6a40;margin-top:3px}
+.tabs{display:flex;gap:3px;margin-bottom:13px;flex-wrap:wrap}
+.tab{padding:4px 9px;background:#dfc89a;border:1px solid #a07840;border-radius:3px 3px 0 0;cursor:pointer;font-size:.7rem;color:#3d1f0a;font-family:'Special Elite',cursive;transition:all .2s;user-select:none}
+.tab:hover{background:#c8a86a}
+.tab.active{background:#f5ead0;border-bottom-color:#f5ead0;color:#8b1a1a;font-weight:bold}
+.panel{display:none}.panel.on{display:block}
+.sec{margin-bottom:16px}
+.st{font-family:'Special Elite',cursive;font-size:.8rem;color:#8b1a1a;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:7px;display:flex;align-items:center;gap:8px}
+.st::after{content:'';flex:1;height:1px;background:rgba(139,26,26,.22)}
+.card{background:rgba(255,255,255,.42);border-left:3px solid #8b1a1a;padding:8px 12px;margin-bottom:7px;border-radius:0 3px 3px 0}
+.card.imp{border-left-color:#b8860b}.card.mys{border-left-color:#4a0e8f}
+.card.wrn{background:rgba(139,26,26,.06)}.card.nw{border-left-color:#2a5a2a;background:rgba(42,90,42,.06)}
+.tag{font-size:.58rem;font-family:'Special Elite',cursive;text-transform:uppercase;letter-spacing:1px;color:#fff;background:#8b1a1a;padding:2px 6px;border-radius:2px;display:inline-block;margin-bottom:4px}
+.tag.gd{background:#b8860b}.tag.pu{background:#4a0e8f}.tag.dk{background:#2a2a2a}.tag.gr{background:#2a5a2a}
+.ct{font-size:.84rem;color:#2a1a0a;line-height:1.5}.ct em{color:#8b1a1a;font-style:italic}
+.cn{font-size:.73rem;color:#7a5a3a;font-style:italic;margin-top:4px;border-top:1px dashed rgba(122,90,58,.25);padding-top:4px}
+.badge{display:inline-block;background:#2a5a2a;color:#fff;font-size:.52rem;font-family:'Special Elite',cursive;padding:1px 4px;border-radius:2px;margin-left:5px;vertical-align:middle;letter-spacing:.5px}
+.persona{display:flex;gap:9px;background:rgba(255,255,255,.36);border:1px solid rgba(139,90,43,.25);border-radius:4px;padding:8px 10px;margin-bottom:7px}
+.pi{font-size:1.5rem;flex-shrink:0;width:34px;text-align:center}
+.pname{font-family:'Special Elite',cursive;font-size:.85rem;color:#3d1f0a;margin-bottom:2px}
+.prole{font-size:.65rem;color:#7a5a3a;text-transform:uppercase;letter-spacing:.7px;margin-bottom:3px}
+.ps{display:inline-block;font-size:.62rem;padding:2px 7px;border-radius:8px;margin-bottom:3px}
+.scrit{background:#8b1a1a;color:#fff;animation:pulse 2s infinite}
+.salive{background:#2a5a2a;color:#fff}.sdead{background:#2a2a2a;color:#fff}.sunk{background:#b8860b;color:#fff}.smiss{background:#5a3a00;color:#fff}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.pdesc{font-size:.77rem;color:#3d1f0a;line-height:1.42}
+.tli{display:flex;gap:11px;margin-bottom:9px;align-items:flex-start}
+.tld{font-family:'Special Elite',cursive;font-size:.7rem;color:#8b1a1a;min-width:90px;text-align:right;flex-shrink:0;padding-top:2px}
+.dot{width:9px;height:9px;border-radius:50%;background:#8b1a1a;flex-shrink:0;margin-top:3px;position:relative}
+.dot::before{content:'';position:absolute;left:3.5px;top:9px;width:1px;background:rgba(139,26,26,.22);height:18px}
+.dot.go{background:#b8860b}.dot.pu{background:#4a0e8f}.dot.gr{background:#2a5a2a}
+.tlt{font-size:.82rem;color:#2a1a0a;line-height:1.45;flex:1}
+.q{background:rgba(74,14,143,.05);border-left:3px solid #4a0e8f;padding:7px 11px;margin-bottom:6px;border-radius:0 3px 3px 0;font-size:.82rem;color:#2a1a0a;line-height:1.45}
+.q::before{content:'?  ';color:#4a0e8f;font-weight:bold}
+.q.ans{background:rgba(42,90,42,.06);border-left-color:#2a5a2a;opacity:.7}
+.q.ans::before{content:'✓  ';color:#2a5a2a}
+.conn{background:rgba(255,255,255,.3);border:1px dashed rgba(139,90,43,.32);border-radius:4px;padding:8px 11px;margin-bottom:8px;font-size:.82rem;color:#2a1a0a;line-height:1.45}
+.arr{color:#8b1a1a;font-weight:bold;margin:0 4px}
+/* ── HANDOUT ── */
+.handout{background:#ede0be;border:1px solid #c4a060;border-radius:3px;margin-bottom:10px;overflow:hidden}
+.ho-hdr{background:#8b5a2b;padding:6px 12px;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
+.ho-hdr span{font-family:'Special Elite',cursive;font-size:.78rem;color:#f5ead0;letter-spacing:.5px;flex:1}
+.ho-hdr .ho-type{font-size:.58rem;color:#dfc89a;text-transform:uppercase;letter-spacing:1px}
+.ho-hdr .ho-arr{color:#dfc89a;font-size:.8rem;transition:transform .2s}
+.handout.open .ho-arr{transform:rotate(90deg)}
+.ho-body{display:none;padding:10px 12px;font-size:.8rem;color:#2a1a0a;line-height:1.55}
+.handout.open .ho-body{display:block}
+.ho-body strong{font-family:'Special Elite',cursive}
+.ho-body .ho-meta{font-size:.65rem;color:#7a5a3a;font-style:italic;margin-bottom:6px;padding-bottom:5px;border-bottom:1px solid #c4a060}
+.ho-body .ho-text{white-space:pre-wrap}
+.clip{background:#ede0be;border:1px solid #c4a060;padding:9px 12px;margin-bottom:8px;border-radius:2px;font-size:.78rem;color:#2a1a0a;line-height:1.52}
+.clip strong{font-family:'Special Elite',cursive;display:block;font-size:.82rem;border-bottom:1.5px solid #8b5a2b;padding-bottom:3px;margin-bottom:5px}
+/* ── FORM ── */
+.add{margin-top:18px;padding-top:13px;border-top:1px dashed rgba(139,90,43,.32)}
+.add h3{font-family:'Special Elite',cursive;font-size:.75rem;color:#3d1f0a;margin-bottom:7px}
+.fr{display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+.fi{flex:1;min-width:130px;padding:5px 8px;background:rgba(255,255,255,.55);border:1px solid #a07840;border-radius:3px;font-family:'Crimson Text',serif;font-size:.83rem;color:#2a1a0a;outline:none}
+.fi:focus{border-color:#8b1a1a}
+.fsel{padding:5px 8px;background:rgba(255,255,255,.55);border:1px solid #a07840;border-radius:3px;font-family:'Crimson Text',serif;font-size:.83rem;color:#2a1a0a;outline:none;cursor:pointer}
+.fta{width:100%;padding:6px 8px;background:rgba(255,255,255,.55);border:1px solid #a07840;border-radius:3px;font-family:'Crimson Text',serif;font-size:.83rem;color:#2a1a0a;resize:vertical;min-height:55px;outline:none}
+.btn{padding:6px 14px;background:#8b1a1a;color:#f5ead0;border:none;border-radius:3px;font-family:'Special Elite',cursive;font-size:.72rem;cursor:pointer;transition:background .2s;letter-spacing:.5px}
+.btn:hover{background:#6b1010}
+.bsm{padding:2px 7px;font-size:.62rem;background:#7a5a3a}.bsm:hover{background:#5a3a1a}
+</style>
+</head>
+<body>
+<div class="nb">
+  <div class="spine">
+    <div class="sp"></div><div class="sp"></div><div class="sp"></div><div class="sp"></div>
+    <div class="sp"></div><div class="sp"></div><div class="sp"></div><div class="sp"></div>
+    <div class="sp"></div><div class="sp"></div><div class="sp"></div><div class="sp"></div>
+  </div>
+  <div class="ml"></div>
+  <div class="body">
+    <div class="hdr">
+      <h1>✦ LE MASCHERE DI NYARLATHOTEP ✦</h1>
+      <div class="sub">Call of Cthulhu — Play by Post Discord — Keeper: Abaddon (Mauro)</div>
+      <div class="qt">«New York · Gennaio 1925 — Sessione 1»</div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" onclick="T('indizi',this)">📋 Indizi</div>
+      <div class="tab" onclick="T('persone',this)">👤 Persone</div>
+      <div class="tab" onclick="T('timeline',this)">🕰 Cronologia</div>
+      <div class="tab" onclick="T('spedizione',this)">🗺 Spedizione</div>
+      <div class="tab" onclick="T('handout',this)">📄 Handout</div>
+      <div class="tab" onclick="T('domande',this)">❓ Domande</div>
+      <div class="tab" onclick="T('pg',this)">🎭 Investigatori</div>
+      <div class="tab" onclick="T('note',this)">✏ Note</div>
+    </div>
+
+    <!-- ═══ INDIZI ═══ -->
+    <div id="tab-indizi" class="panel on">
+
+      <div class="sec">
+        <div class="st">Il Telegramma — Gennaio 1925</div>
+        <div class="card imp"><span class="tag gd">CONVOCAZIONE</span>
+          <div class="ct">Jackson Elias invia un telegramma urgente: ha informazioni sulla <em>Spedizione Carlyle</em>. Chiede una squadra di investigatori fidati. Appuntamento: <strong>15 Gennaio, ore 20:00, stanza 410 — Hotel Chelsea, New York.</strong></div>
+        </div>
+
+      </div>
+
+      <div class="sec">
+        <div class="st">La Spedizione Carlyle — Fatti noti</div>
+        <div class="card mys"><span class="tag pu">MASSACRO</span>
+          <div class="ct">Aprile 1919: la spedizione parte da New York per Londra e poi Egitto. Luglio: partenza per il Kenya. 3 agosto: lasciano Nairobi verso la Great Rift Valley. <em>Non tornano più.</em> Maggio 1920: confermato il massacro nella foresta dell'Aberdare. Almeno due dozzine di morti.</div>
+        </div>
+        <div class="card imp"><span class="tag gd">ANOMALIE</span>
+          <div class="ct">Carlyle colpito da «colpo di sole» in Egitto prima della partenza per il Kenya. I 5 Nandi accusati del massacro si rifiutano di parlare fino alla morte — <em>mai rivelato il movente.</em> I resti erano solo parzialmente identificabili.</div>
+          <div class="cn">Perché i Nandi avrebbero massacrato una spedizione scientifica senza ragione dichiarata?</div>
+        </div>
+        <div class="card nw"><span class="tag gr">ERICA CARLYLE</span>
+          <div class="ct">Sorella di Roger, erede della famiglia. Ha guidato personalmente la ricerca in Kenya nel 1920. Facoltosa e determinata. Attualmente a New York.</div>
+          <div class="cn">Potenziale contatto — sa qualcosa che le autorità non hanno reso pubblico?</div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="st">Jackson Elias — Opere</div>
+        <div class="card"><span class="tag dk">BIBLIOGRAFIA</span>
+          <div class="ct">1910 Skulls Along the River (culti amazzonici) · 1912 Masters of the Black Arts · 1913 The Way of Terror · 1915 The Smoking Heart (culti Maya) · 1918 Sons of Death (thug — infiltrazione diretta) · 1920 Witch Cults of England · 1921 The Black Power · 1923 <em>The Hungry Dead</em> (culto peruviano dei kharisiri — il più vicino a quanto vissuto in Perù dal gruppo)</div>
+          <div class="cn">Tutti pubblicati da Prospero House (NY). Editore: Jonah Kensington — amico di Elias, possibile fonte.</div>
+        </div>
+      </div>
+
+      <div id="dyn-clues"></div>
+      <div class="add">
+        <h3>✏ Aggiungi indizio</h3>
+        <div class="fr">
+          <input class="fi" id="cl" type="text" placeholder="Etichetta…">
+          <select class="fsel" id="ctype"><option value="">Tipo</option><option value="imp">⭐ Importante</option><option value="mys">🟣 Mistero</option><option value="wrn">🔴 Pericolo</option><option value="nw">🟢 Nuovo</option></select>
+        </div>
+        <textarea class="fta" id="cx" placeholder="Descrivi l'indizio…"></textarea>
+        <div class="fr" style="margin-top:6px">
+          <input class="fi" id="cno" type="text" placeholder="Nota a margine (facoltativa)">
+          <button class="btn" onclick="addC()">Aggiungi</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PERSONE ═══ -->
+    <div id="tab-persone" class="panel">
+      <div class="sec">
+        <div class="st">Persone Chiave</div>
+
+        <div class="persona"><div class="pi">📚</div><div>
+          <div class="pname">Jackson Elias</div>
+          <div class="prole">Scrittore — esperto di culti della morte</div>
+          <span class="ps scrit">DA INCONTRARE — SPAVENTATO</span>
+          <div class="pdesc">Afroamericano, corporatura media, esuberante. Cresciuto orfano a Stratford, CT. Parla 11 lingue, fuma la pipa. Ha convocato il gruppo con telegramma urgente. Al telefono era irriconoscibile: fiato corto, ansioso. Stanza 410, Hotel Chelsea.</div>
+        </div></div>
+
+        <div class="persona"><div class="pi">📖</div><div>
+          <div class="pname">Jonah Kensington</div>
+          <div class="prole">Editore — Prospero House, New York</div>
+          <span class="ps sunk">DA CONTATTARE</span>
+          <div class="pdesc">Proprietario/redattore della Prospero House. Buon amico di Jackson Elias, ne ha pubblicato tutti i libri. Potrebbe sapere su cosa stava lavorando Elias e perché è in pericolo.</div>
+        </div></div>
+
+        <div class="persona"><div class="pi">💰</div><div>
+          <div class="pname">Roger Carlyle</div>
+          <div class="prole">Playboy newyorkese — capo della Spedizione</div>
+          <span class="ps sdead">PRESUNTO MORTO</span>
+          <div class="pdesc">24 anni alla partenza (1919). Colpito da «colpo di sole» in Egitto. Dichiarato morto nel massacro del Kenya (1920). Nessun resti certi identificati.</div>
+        </div></div>
+
+        <div class="persona"><div class="pi">🏛</div><div>
+          <div class="pname">Sir Aubrey Penhew</div>
+          <div class="prole">Egittologo britannico — Penhew Foundation, Londra</div>
+          <span class="ps sdead">PRESUNTO MORTO</span>
+          <div class="pdesc">Capo in seconda della spedizione. Portavoce dopo il malore di Carlyle in Egitto. Ha ospitato la spedizione a Londra presso la Penhew Foundation prima dell'Egitto. Presunto morto in Kenya.</div>
+        </div></div>
+
+        <div class="persona"><div class="pi">🧠</div><div>
+          <div class="pname">Dr. Robert Huston</div>
+          <div class="prole">Psicologo freudiano — New York</div>
+          <span class="ps sdead">PRESUNTO MORTO</span>
+          <div class="pdesc">Accompagnava la spedizione per studiare pittogrammi antichi. Presente a Mombasa e Nairobi. Presunto morto nel massacro.</div>
+        </div></div>
+
+        <div class="persona"><div class="pi">📷</div><div>
+          <div class="pname">Hypatia Masters</div>
+          <div class="prole">Fotografa e archivista — alta società NY</div>
+          <span class="ps sdead">PRESUNTA MORTA</span>
+          <div class="pdesc">Già legata sentimentalmente a Roger Carlyle. Fotografa ufficiale della spedizione. Presunta morta nel massacro.</div>
+        </div></div>
+
+        <div class="persona"><div class="pi">🤜</div><div>
+          <div class="pname">Jack Brady</div>
+          <div class="prole">Factotum — uomo di fiducia di Carlyle</div>
+          <span class="ps smiss">DESTINO IGNOTO</span>
+          <div class="pdesc">Molto vicino a Roger Carlyle, presente in tutta la spedizione. A differenza degli altri il suo destino non è mai stato confermato ufficialmente. Potenziale sopravvissuto?</div>
+        </div></div>
+
+        <div class="persona"><div class="pi">👸</div><div>
+          <div class="pname">Erica Carlyle</div>
+          <div class="prole">Erede Carlyle — New York</div>
+          <span class="ps salive">VIVA — DA CONTATTARE?</span>
+          <div class="pdesc">Sorella di Roger. Ha finanziato e guidato la spedizione di ricerca in Kenya nel 1920. Determinata e facoltosa. Sa qualcosa che non è stato reso pubblico?</div>
+        </div></div>
+      </div>
+
+      <div class="sec">
+        <div class="st">Kenya — Autorità</div>
+        <div class="persona"><div class="pi">👮</div><div>
+          <div class="pname">Cinque Nandi — giustiziati</div>
+          <div class="prole">Accusati del massacro Carlyle</div>
+          <span class="ps sdead">MORTI — GIUGNO 1920</span>
+          <div class="pdesc">Condannati al termine di un processo rapido. Si sono rifiutati di rivelare il movente fino alla morte. Il processo ha insistito su motivazioni razziali. Le domande rimangono aperte.</div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- ═══ TIMELINE ═══ -->
+    <div id="tab-timeline" class="panel">
+      <div class="sec">
+        <div class="st">Cronologia degli Eventi</div>
+
+        <div class="tli"><div class="tld">Apr. 1919</div><div class="dot go"></div><div class="tlt">La <strong>Spedizione Carlyle</strong> parte da New York sulla nave Imperial Standard. Sosta a Londra presso la <em>Penhew Foundation</em> prima di proseguire per l'Egitto.</div></div>
+        <div class="tli"><div class="tld">Mag.–Giu. 1919</div><div class="dot"></div><div class="tlt">Scavi in Egitto. Carlyle viene colpito da un <em>«colpo di sole»</em>. Penhew smentisce voci sulle miniere di Re Salomone. Partenza annunciata per l'Africa orientale.</div></div>
+        <div class="tli"><div class="tld">Lug. 1919</div><div class="dot go"></div><div class="tlt">La spedizione arriva a <strong>Mombasa</strong>. Accolti dal sottosegretario Whittingdon a Collingswood House. Dichiarano di voler fare un safari verso Nairobi.</div></div>
+        <div class="tli"><div class="tld">3 Ago. 1919</div><div class="dot pu"></div><div class="tlt">La spedizione lascia Nairobi verso la <strong>Great Rift Valley</strong> a nordovest. Ultima notizia certa prima della sparizione.</div></div>
+        <div class="tli"><div class="tld">Ott. 1919</div><div class="dot"></div><div class="tlt">La polizia di Mombasa lancia un appello pubblico. Nessuna notizia del gruppo da quasi due mesi.</div></div>
+        <div class="tli"><div class="tld">Mar. 1920</div><div class="dot go"></div><div class="tlt"><strong>Erica Carlyle</strong> giunge a Mombasa sulla nave Fount of Life. I Kikuyu segnalano un massacro di uomini bianchi nella foresta dell'Aberdare.</div></div>
+        <div class="tli"><div class="tld">Mag. 1920</div><div class="dot pu"></div><div class="tlt">La polizia di Nairobi conferma il massacro. Almeno due dozzine di morti. Resti solo parzialmente identificabili. Accusata la tribù <em>Nandi</em>.</div></div>
+        <div class="tli"><div class="tld">Giu. 1920</div><div class="dot"></div><div class="tlt">Cinque Nandi giustiziati. Si rifiutano di rivelare il movente. Il processo insiste sulle motivazioni razziali. Le domande rimangono senza risposta.</div></div>
+        <div class="tli"><div class="tld">~1921</div><div class="dot gr"></div><div class="tlt">Gli investigatori si trovano coinvolti in eventi soprannaturali in <strong>Perù</strong> assieme a Jackson Elias. Primo contatto coi kharisiri. Da allora mantenuto un filo di corrispondenza.</div></div>
+        <div class="tli"><div class="tld">Gen. 1925</div><div class="dot go"></div><div class="tlt">Elias invia un telegramma urgente. Ha informazioni sulla Spedizione Carlyle. Appuntamento al Chelsea il 15 gennaio.</div></div>
+        <div class="tli"><div class="tld">→ 15 Gen. 1925</div><div class="dot" style="background:#2a5a2a;width:13px;height:13px;margin-top:2px"></div><div class="tlt" style="font-weight:bold;color:#2a5a2a">Gli investigatori si riuniscono davanti all'Hotel Chelsea. Elias al telefono era irriconoscibile. Stanza 410 — incontro non ancora avvenuto.</div></div>
+      </div>
+    </div>
+
+    <!-- ═══ SPEDIZIONE (Missione) ═══ -->
+    <div id="tab-spedizione" class="panel">
+      <div class="sec">
+        <div class="st">La Spedizione Carlyle — Composizione</div>
+        <div class="card imp"><span class="tag gd">MEMBRI CONFERMATI</span>
+          <div class="ct">
+            <strong>Roger Carlyle</strong> — capo, finanziere, New York<br>
+            <strong>Sir Aubrey Penhew</strong> — egittologo, capo in seconda (UK)<br>
+            <strong>Dr. Robert Huston</strong> — psicologo freudiano, ricercatore<br>
+            <strong>Hypatia Masters</strong> — fotografa e archivista<br>
+            <strong>Jack Brady</strong> — factotum e guardia del corpo di Carlyle
+          </div>
+          <div class="cn">«Ulteriori membri potrebbero unirsi durante la permanenza a Londra.» — New York Pillar, apr. 1919</div>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="st">Tappe del Viaggio</div>
+        <div class="card"><span class="tag dk">NEW YORK → LONDRA</span><div class="ct">Nave Imperial Standard. Sosta alla <strong>Penhew Foundation</strong> — scopo ufficiale: ricerche preliminari.</div></div>
+        <div class="card"><span class="tag dk">LONDRA → EGITTO</span><div class="ct">Scavi nella valle del Nilo. Carlyle colpito da «colpo di sole». Penhew nega le voci sulle miniere di Re Salomone.</div></div>
+        <div class="card"><span class="tag dk">EGITTO → KENYA</span><div class="ct">Partenza per «safari di riposo». Arrivo a Mombasa, accolti a Collingswood House dal sottosegretario Whittingdon.</div></div>
+        <div class="card wrn"><span class="tag">NAIROBI → ABERDARE</span><div class="ct">3 agosto 1919: ultima partenza certa. Direzione: Great Rift Valley a nordovest di Nairobi. <em>Nessun sopravvissuto confermato.</em></div></div>
+      </div>
+      <div class="sec">
+        <div class="st">Enti Collegati</div>
+        <div class="card mys"><span class="tag pu">PENHEW FOUNDATION — LONDRA</span>
+          <div class="ct">Ha ospitato e probabilmente finanziato la spedizione durante la tappa londinese. Cosa sapeva Penhew prima di partire? La Foundation è ancora attiva?</div>
+        </div>
+        <div class="card"><span class="tag dk">PROSPERO HOUSE — NEW YORK</span>
+          <div class="ct">Editore di Jackson Elias. Jonah Kensington, proprietario, è amico di Elias e potrebbe avere informazioni sui suoi ultimi lavori e sulle sue fonti sulla Carlyle.</div>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="st">Prossimi Passi</div>
+        <div class="card wrn"><span class="tag">PRIORITÀ 1</span><div class="ct">Raggiungere la <strong>stanza 410 dell'Hotel Chelsea</strong> — incontrare Jackson Elias e capire cosa ha scoperto sulla Spedizione Carlyle.</div></div>
+        <div class="card"><span class="tag dk">DA FARE</span><div class="ct">Contattare <strong>Jonah Kensington</strong> (Prospero House) per informazioni sui lavori recenti di Elias.</div></div>
+        <div class="card"><span class="tag dk">DA FARE</span><div class="ct">Verificare gli archivi della <strong>New York Public Library</strong> sulla Spedizione Carlyle e sulla tribù Nandi.</div></div>
+        <div class="card"><span class="tag dk">DA VALUTARE</span><div class="ct">Avvicinare <strong>Erica Carlyle</strong> — sa qualcosa che non è stato reso pubblico sul destino del fratello?</div></div>
+        <div class="card mys"><span class="tag pu">DA VALUTARE</span><div class="ct">Indagare sulla <strong>Penhew Foundation</strong> di Londra — ruolo nella spedizione, chi la gestisce ora.</div></div>
+      </div>
+    </div>
+
+    <!-- ═══ HANDOUT ═══ -->
+    <div id="tab-handout" class="panel">
+      <div class="sec">
+        <div class="st">Documenti Ricevuti</div>
+
+        <div class="handout open" onclick="toggleHO(this)">
+          <div class="ho-hdr">
+            <span>📬 Telegramma di Jackson Elias</span>
+            <span class="ho-type">Telegramma · Gennaio 1925</span>
+            <span class="ho-arr">▶</span>
+          </div>
+          <div class="ho-body">
+            <div class="ho-meta">Mittente: Jackson Elias · Destinatario: Gruppo · Data: Inizio Gennaio 1925</div>
+            <div class="ho-text">HO INFORMAZIONI SULLA SPEDIZIONE CARLYLE
+
+ABBISOGNO DI AFFIDABILE SQUADRA DI INVESTIGATORI
+
+INCONTRIAMOCI 15 GENNAIO
+
+— J. ELIAS</div>
+            <div class="cn" style="margin-top:8px">Alloggio di Elias indicato nel telegramma: Hotel Chelsea, New York. Stanza 410, ore 20:00.</div>
+          </div>
+        </div>
+
+        <div class="handout" onclick="toggleHO(this)">
+          <div class="ho-hdr">
+            <span>📰 Rassegna Stampa — Spedizione Carlyle (1919–1920)</span>
+            <span class="ho-type">8 Articoli · New York Pillar · Reuters · AP</span>
+            <span class="ho-arr">▶</span>
+          </div>
+          <div class="ho-body">
+            <div class="ho-meta">New York Pillar/Riposte · Reuters · Associated Press · 1919–1920</div>
+
+            <div class="clip"><strong>Art. 1 — 4 Apr. 1919 · NY Pillar — «Appuntamenti nella Grande Mela»</strong>
+Roger Carlyle parte per l'Egitto da New York. Nave Imperial Standard diretta a Southampton.</div>
+
+            <div class="clip"><strong>Art. 2 — 5 Apr. 1919 · NY Pillar — «La Spedizione Carlyle parte per Londra»</strong>
+Confermati i componenti: Carlyle (capo), Sir Aubrey Penhew (egittologo, capo in seconda), Dr. Robert Huston (psicologo freudiano — studia pittogrammi antichi), Hypatia Masters (fotografa, già legata a Carlyle), Jack Brady (factotum). Sosta alla Penhew Foundation a Londra.</div>
+
+            <div class="clip"><strong>Art. 3 — 4 Lug. 1919 · AP — «Carlyle lascia l'Egitto»</strong>
+Penhew annuncia la partenza per il Kenya. Carlyle si sta riprendendo da un «colpo di sole». Smentite le voci sulle miniere di Re Salomone.</div>
+
+            <div class="clip"><strong>Art. 4 — 31 Lug. 1919 · Reuters — «Visite importanti a Mombasa»</strong>
+La spedizione è ospitata a Collingswood House dal sottosegretario Royston Whittingdon. Partono il giorno dopo per Nairobi.</div>
+
+            <div class="clip"><strong>Art. 5 — 15 Ott. 1919 · Reuters — «Si teme per la scomparsa della Spedizione Carlyle»</strong>
+La polizia di Mombasa lancia un appello. Nessuna notizia da quasi due mesi. Il gruppo aveva lasciato Nairobi il 3 agosto verso la Great Rift Valley.</div>
+
+            <div class="clip"><strong>Art. 6 — 11 Mar. 1920 · Reuters — «Erica Carlyle arriva in Africa»</strong>
+Sorella di Roger giunge a Mombasa sulla Fount of Life. I Kikuyu segnalano un massacro nella foresta dell'Aberdare.</div>
+
+            <div class="clip"><strong>Art. 7 — 24 Mag. 1920 · Reuters — «Confermato il massacro Carlyle»</strong>
+Almeno due dozzine di morti, resti solo parzialmente identificabili. Carlyle, Penhew, Masters, Huston dichiarati morti. Accusata la tribù Nandi.</div>
+
+            <div class="clip"><strong>Art. 8 — 19 Giu. 1920 · Reuters — «Impiccati gli assassini»</strong>
+Cinque Nandi giustiziati. Si rifiutano di rivelare il movente. Processo insiste sulle motivazioni razziali. I resti sono stati solo parzialmente identificati. <em>⚠ I Nandi non hanno mai parlato.</em></div>
+          </div>
+        </div>
+
+        <div class="handout" onclick="toggleHO(this)">
+          <div class="ho-hdr">
+            <span>📋 Scheda — Jackson Elias (profilo)</span>
+            <span class="ho-type">Background · Keeper Handout</span>
+            <span class="ho-arr">▶</span>
+          </div>
+          <div class="ho-body">
+            <div class="ho-meta">Informazioni note agli investigatori sull'amico Jackson Elias</div>
+            <div class="ho-text">Afroamericano, altezza e corporatura media. Esuberante e amichevole. Cresciuto orfano a Stratford, Connecticut — imparò presto a cavarsela da solo. Nessun parente in vita, nessun indirizzo fisso.
+
+Parla fluentemente 11 lingue. Sempre in viaggio. Socievole, beve di tanto in tanto, fuma la pipa. Uomo tosto, retto e puntuale — non ha paura di menar le mani né delle autorità. Quasi del tutto autodidatta.
+
+Un tempo scettico, ha cominciato a mettere in dubbio le sue posizioni dopo gli eventi del Perù. Il suo più grande difetto: la riservatezza — non parla mai di un progetto fino all'ultima stesura.
+
+I suoi libri descrivono e analizzano i culti della morte. Tesi centrale: i culti attirano i deboli di mente; quando la paura di un culto svanisce, il culto muore con essa.
+
+Tutti i libri pubblicati da Prospero House (NY) — editore e amico Jonah Kensington.</div>
+          </div>
+        </div>
+
+        <!-- Handout dinamici aggiunti via form -->
+        <div id="dyn-handout"></div>
+
+        <div class="add">
+          <h3>✏ Aggiungi handout</h3>
+          <div class="fr">
+            <input class="fi" id="ho-titolo" type="text" placeholder="Titolo documento…">
+            <input class="fi" id="ho-tipo" type="text" placeholder="Tipo (lettera, articolo…)">
+          </div>
+          <textarea class="fta" id="ho-testo" placeholder="Testo del documento…" style="min-height:80px"></textarea>
+          <div class="fr" style="margin-top:6px">
+            <input class="fi" id="ho-meta" type="text" placeholder="Mittente / Data / Note…">
+            <button class="btn" onclick="addHO()">Aggiungi</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ DOMANDE ═══ -->
+    <div id="tab-domande" class="panel">
+      <div class="sec">
+        <div class="st">Domande Senza Risposta</div>
+        <div class="q">Perché i cinque Nandi si sono rifiutati di parlare fino alla morte?</div>
+        <div class="q">Cosa ha scoperto Elias sulla Spedizione Carlyle? Perché è così spaventato?</div>
+        <div class="q">Il «colpo di sole» di Carlyle in Egitto era davvero un malore, o qualcos'altro?</div>
+        <div class="q">Jack Brady: unico sopravvissuto? Dov'è ora?</div>
+        <div class="q">La Penhew Foundation di Londra: quale ruolo effettivo nella spedizione? Chi c'è dietro?</div>
+        <div class="q">I simboli visti da Padre Esteban in Sicilia (1920) sono legati ai culti africani o egizi?</div>
+        <div class="q">Cosa cercava davvero la spedizione nell'Aberdare? Non era un safari.</div>
+        <div class="q">Erica Carlyle sa qualcosa che non ha reso pubblico sul destino del fratello?</div>
+        <div class="q">Jonah Kensington sa su cosa stava lavorando Elias? Esiste un manoscritto inedito?</div>
+        <div id="dyn-q"></div>
+        <div class="add">
+          <h3>✏ Aggiungi una domanda</h3>
+          <div class="fr"><input class="fi" id="qi" type="text" placeholder="Scrivi la domanda…"><button class="btn" onclick="addQ()">Aggiungi</button></div>
+        </div>
+      </div>
+      <div class="sec" style="margin-top:14px">
+        <div class="st">Connessioni</div>
+        <div class="conn"><strong>Perù (~1921)</strong><span class="arr">→</span>Elias + investigatori<span class="arr">→</span>kharisiri / culti della morte<span class="arr">→</span>The Hungry Dead (1923)</div>
+        <div class="conn"><strong>Spedizione Carlyle</strong><span class="arr">→</span>Egitto → Kenya<span class="arr">→</span>massacro Aberdare<span class="arr">→</span>Nandi non parlano<span class="arr">→</span>???</div>
+        <div class="conn"><strong>Penhew Foundation</strong><span class="arr">↔</span><strong>Sir Penhew</strong> (presunto morto)<span class="arr">→</span>Londra<span class="arr">→</span>ruolo occulto?</div>
+        <div class="conn"><strong>Elias spaventato</strong><span class="arr">→</span>sa qualcosa di pericoloso<span class="arr">→</span>convoca il gruppo<span class="arr">→</span>Hotel Chelsea 410</div>
+        <div class="conn"><strong>Carlyle «colpo di sole»</strong><span class="arr">→</span>anomalia in Egitto<span class="arr">→</span>cambio di comportamento?<span class="arr">→</span>legato alla spedizione sotterranea?</div>
+      </div>
+    </div>
+
+    <!-- ═══ PG ═══ -->
+    <div id="tab-pg" class="panel">
+      <div class="sec">
+        <div class="st">Gli Investigatori</div>
+
+        <div class="persona"><div class="pi">✝️</div><div>
+          <div class="pname">Padre Esteban</div>
+          <div class="prole">Sacerdote gesuita — esorcista · New Orleans 1890</div>
+          <span class="ps salive">ATTIVO</span>
+          <div class="pdesc"><strong>Giocatore: Padre Esteban (APP)</strong><br>
+          Origini ispano-americane. Studi a Roma (latino, aramaico, arabo, testi apocrifi). 1920: esorcismo fallito in Spagna — visioni persistenti da allora. Trasferito a Lima per proteggerlo. Ha un diario criptico su fede e cosmologia. Porta il rosario. «Se Jackson è spaventato, temo non si tratti di uomini.» Stanza vicino all'Hotel Chelsea.</div>
+        </div></div>
+
+        <div class="persona"><div class="pi">🗺</div><div>
+          <div class="pname">Roscoe D. Fairchild</div>
+          <div class="prole">Esploratore e conferenziere</div>
+          <span class="ps salive">ATTIVO</span>
+          <div class="pdesc"><strong>Giocatore: Acchitto (APP)</strong><br>
+          Ha romanzato gli eventi del Perù per i salotti, razionalizzando l'inspiegabile. La storia stava perdendo appeal — il telegramma riaccende l'entusiasmo. Ansioso: è arrivato davanti al Chelsea con largo anticipo. Appartamento tramite contatti del mentore.</div>
+        </div></div>
+
+        <div class="persona"><div class="pi">⚓</div><div>
+          <div class="pname">Clement Deveraux</div>
+          <div class="prole">Francese — La Rochelle · Veterano AEF</div>
+          <span class="ps salive">ATTIVO</span>
+          <div class="pdesc"><strong>Giocatore: Unaluna (APP)</strong><br>
+          Dopo il Perù ha trovato pace ma anche un'inquietudine latente. Il telegramma di Elias arriva come un segnale atteso. Convinto che siano richiamati per combattere il Male. Porta uno zaino, non una valigia. Pensione consigliata da un commilitone della Prima Guerra.</div>
+        </div></div>
+
+        <div class="persona"><div class="pi">🌎</div><div>
+          <div class="pname">Mario Salazar</div>
+          <div class="prole">Studioso — ex Miskatonic University</div>
+          <span class="ps salive">ATTIVO</span>
+          <div class="pdesc"><strong>Giocatore: Mario Salazar (APP)</strong><br>
+          Speranzoso che questa avventura possa finire bene — o meglio, che Elias si sbagli. Ha salutato la famiglia con difficoltà. Anno sabbatico post-Perù. Appena arrivato ha cercato la New York Public Library. Pensione economica.</div>
+        </div></div>
+
+        <div class="persona"><div class="pi">🎓</div><div>
+          <div class="pname">Prof. Edgar Whitmore</div>
+          <div class="prole">Professore — Providence</div>
+          <span class="ps salive">ATTIVO</span>
+          <div class="pdesc"><strong>Giocatore: Prof. Edgar Whitmore (APP)</strong><br>
+          Ha seguito sedute di psicoanalisi post-Perù. Ora crede nei poteri soprannaturali. Moglie Karen e un figlio. «Non posso lasciarli soli.» Ha convinto la moglie riluttante. Viaggio in treno da Providence. Albergo economico vicino al Chelsea.</div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- ═══ NOTE ═══ -->
+    <div id="tab-note" class="panel">
+      <div class="sec">
+        <div class="st">Note della Sessione</div>
+        <div class="card"><span class="tag dk">ATMOSFERA — 15 GEN. 1925</span><div class="ct">New York reduce da una tempesta di neve. Cumuli ai lati delle strade, marciapiedi scivolosi, tram che faticano. La città è caotica e viva. I PG si ritrovano davanti all'Hotel Chelsea — Roscoe già lì in anticipo, Padre Esteban arriva e lo raggiunge. L'atrio è caldo, odora di stoffa bagnata e carbone.</div></div>
+        <div class="card"><span class="tag dk">PADRE ESTEBAN — PENSIERO CHIAVE</span><div class="ct">«New York non è meno selva della montagna: cambia solo il tipo di ombre.» · «Libera nos a malo.»</div></div>
+        <div class="card"><span class="tag dk">CLEMENT DEVERAUX — MOTIVAZIONE</span><div class="ct">«Siamo richiamati, di nuovo, per sconfiggere ciò che è Male.» Il senso di chiamata soprannaturale è centrale per questo PG.</div></div>
+      </div>
+      <div class="sec">
+        <div class="st">Note Libere</div>
+        <textarea class="fta" id="fn" placeholder="Scrivi qui le tue note…" style="min-height:110px;width:100%"></textarea>
+        <div style="margin-top:6px;text-align:right"><button class="btn bsm" onclick="saveN()">Salva</button></div>
+        <div id="saved-n" style="margin-top:9px"></div>
+      </div>
+    </div>
+
+  </div><!-- /body -->
+</div><!-- /nb -->
+
+<script>
+function T(n,el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  document.getElementById('tab-'+n).classList.add('on');
+  el.classList.add('active');
+}
+function toggleHO(el){
+  el.classList.toggle('open');
+}
+const tm={'imp':'gd','mys':'pu','wrn':'','nw':'gr'};
+function addC(){
+  const l=document.getElementById('cl').value.trim()||'NOTA';
+  const t=document.getElementById('ctype').value;
+  const x=document.getElementById('cx').value.trim();
+  const n=document.getElementById('cno').value.trim();
+  if(!x)return;
+  const tc=tm[t]||'';
+  const d=document.createElement('div');
+  d.className='card'+(t?' '+t:'');
+  d.innerHTML=`<span class="tag${tc?' '+tc:''}">${l.toUpperCase()}</span><div class="ct">${x}</div>${n?`<div class="cn">${n}</div>`:''}<div style="text-align:right;margin-top:5px"><button class="btn bsm" onclick="this.closest('.card').remove()">✕</button></div>`;
+  document.getElementById('dyn-clues').appendChild(d);
+  ['cl','cx','cno'].forEach(i=>document.getElementById(i).value='');
+  document.getElementById('ctype').value='';
+}
+function addQ(){
+  const x=document.getElementById('qi').value.trim();
+  if(!x)return;
+  const d=document.createElement('div');
+  d.className='q';
+  d.style.cssText='display:flex;justify-content:space-between;align-items:flex-start';
+  d.innerHTML=`<span>? &nbsp;${x}</span><button class="btn bsm" onclick="this.closest('.q').remove()" style="margin-left:8px;flex-shrink:0">✕</button>`;
+  document.getElementById('dyn-q').appendChild(d);
+  document.getElementById('qi').value='';
+}
+function addHO(){
+  const titolo=document.getElementById('ho-titolo').value.trim()||'Documento';
+  const tipo=document.getElementById('ho-tipo').value.trim()||'Documento';
+  const testo=document.getElementById('ho-testo').value.trim();
+  const meta=document.getElementById('ho-meta').value.trim();
+  if(!testo)return;
+  const d=document.createElement('div');
+  d.className='handout open';
+  d.onclick=function(){toggleHO(this)};
+  d.innerHTML=`<div class="ho-hdr"><span>📄 ${titolo}</span><span class="ho-type">${tipo}</span><span class="ho-arr">▶</span></div><div class="ho-body">${meta?`<div class="ho-meta">${meta}</div>`:''}<div class="ho-text">${testo}</div><div style="text-align:right;margin-top:8px"><button class="btn bsm" onclick="event.stopPropagation();this.closest('.handout').remove()">✕ Rimuovi</button></div></div>`;
+  document.getElementById('dyn-handout').appendChild(d);
+  ['ho-titolo','ho-tipo','ho-testo','ho-meta'].forEach(i=>document.getElementById(i).value='');
+}
+const ns=[];
+function saveN(){
+  const x=document.getElementById('fn').value.trim();
+  if(!x)return;
+  const now=new Date();
+  ns.push({ts:now.toLocaleDateString('it-IT')+' '+now.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}),text:x});
+  renderN();
+  document.getElementById('fn').value='';
+}
+function renderN(){
+  document.getElementById('saved-n').innerHTML=ns.map((n,i)=>`<div class="card" style="margin-bottom:6px"><div style="font-size:.62rem;color:#7a5a3a;margin-bottom:3px">${n.ts}</div><div class="ct">${n.text}</div><div style="text-align:right;margin-top:4px"><button class="btn bsm" onclick="ns.splice(${i},1);renderN()">✕</button></div></div>`).join('');
+}
+</script>
+</body>
+</html>
